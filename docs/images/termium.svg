@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="344" viewBox="0 0 1440 344" fill="none" role="img" aria-labelledby="title description">
+  <title id="title">termium</title>
+  <desc id="description">SSH and SFTP for Windows and macOS</desc>
+  <defs>
+    <radialGradient id="light" cx="80%" cy="69%" r="66%">
+      <stop stop-color="#19352f"/><stop offset="1" stop-color="#101313"/>
+    </radialGradient>
+    <linearGradient id="thread">
+      <stop stop-color="#59d3b5" stop-opacity="0"/>
+      <stop offset=".32" stop-color="#4fcd9b" stop-opacity=".38"/>
+      <stop offset=".62" stop-color="#a1f8d7" stop-opacity=".87"/>
+      <stop offset="1" stop-color="#4ccfbd" stop-opacity=".47"/>
+    </linearGradient>
+    <clipPath id="frame"><rect width="1440" height="344" rx="26"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+   <rect width="1440" height="344" fill="url(#light)"/>
+   <g transform="translate(165 -5) scale(.872 1)" stroke="url(#thread)" stroke-width="1.45">
+    <path d="M470 296 C755 288 820 -114 1058 74 S1350 275 1510 55" opacity="0.230"/>
+    <path d="M470 300 C755 281 820 -106 1058 80 S1350 264 1510 60" opacity="0.236"/>
+    <path d="M470 304 C755 274 820 -98 1058 86 S1350 253 1510 65" opacity="0.241"/>
+    <path d="M470 308 C755 267 820 -90 1058 92 S1350 242 1510 70" opacity="0.247"/>
+    <path d="M470 312 C755 260 820 -82 1058 98 S1350 231 1510 75" opacity="0.253"/>
+    <path d="M470 316 C755 253 820 -74 1058 104 S1350 220 1510 80" opacity="0.259"/>
+    <path d="M470 320 C755 246 820 -66 1058 110 S1350 209 1510 85" opacity="0.264"/>
+    <path d="M470 324 C755 239 820 -58 1058 116 S1350 198 1510 90" opacity="0.270"/>
+    <path d="M470 328 C755 232 820 -50 1058 122 S1350 187 1510 95" opacity="0.276"/>
+    <path d="M470 332 C755 225 820 -42 1058 128 S1350 176 1510 100" opacity="0.281"/>
+    <path d="M470 336 C755 218 820 -34 1058 134 S1350 165 1510 105" opacity="0.287"/>
+    <path d="M470 340 C755 211 820 -26 1058 140 S1350 154 1510 110" opacity="0.293"/>
+    <path d="M470 344 C755 204 820 -18 1058 146 S1350 143 1510 115" opacity="0.299"/>
+    <path d="M470 348 C755 197 820 -10 1058 152 S1350 132 1510 120" opacity="0.304"/>
+    <path d="M470 352 C755 190 820 -2 1058 158 S1350 121 1510 125" opacity="0.310"/>
+    <path d="M470 356 C755 183 820 6 1058 164 S1350 110 1510 130" opacity="0.316"/>
+    <path d="M470 360 C755 176 820 14 1058 170 S1350 99 1510 135" opacity="0.321"/>
+    <path d="M470 364 C755 169 820 22 1058 176 S1350 88 1510 140" opacity="0.327"/>
+    <path d="M470 368 C755 162 820 30 1058 182 S1350 77 1510 145" opacity="0.333"/>
+    <path d="M470 372 C755 155 820 38 1058 188 S1350 66 1510 150" opacity="0.339"/>
+    <path d="M470 376 C755 148 820 46 1058 194 S1350 55 1510 155" opacity="0.344"/>
+    <path d="M470 380 C755 141 820 54 1058 200 S1350 44 1510 160" opacity="0.350"/>
+    <path d="M470 384 C755 134 820 62 1058 206 S1350 33 1510 165" opacity="0.356"/>
+    <path d="M470 388 C755 127 820 70 1058 212 S1350 22 1510 170" opacity="0.361"/>
+    <path d="M470 392 C755 120 820 78 1058 218 S1350 11 1510 175" opacity="0.367"/>
+    <path d="M470 396 C755 113 820 86 1058 224 S1350 0 1510 180" opacity="0.373"/>
+    <path d="M470 400 C755 106 820 94 1058 230 S1350 -11 1510 185" opacity="0.379"/>
+    <path d="M470 404 C755 99 820 102 1058 236 S1350 -22 1510 190" opacity="0.384"/>
+    <path d="M470 408 C755 92 820 110 1058 242 S1350 -33 1510 195" opacity="0.390"/>
+    <path d="M470 412 C755 85 820 118 1058 248 S1350 -44 1510 200" opacity="0.396"/>
+    <path d="M470 416 C755 78 820 126 1058 254 S1350 -55 1510 205" opacity="0.401"/>
+    <path d="M470 420 C755 71 820 134 1058 260 S1350 -66 1510 210" opacity="0.407"/>
+    <path d="M470 424 C755 64 820 142 1058 266 S1350 -77 1510 215" opacity="0.413"/>
+    <path d="M470 428 C755 57 820 150 1058 272 S1350 -88 1510 220" opacity="0.419"/>
+    <path d="M470 432 C755 50 820 158 1058 278 S1350 -99 1510 225" opacity="0.424"/>
+    <path d="M470 436 C755 43 820 166 1058 284 S1350 -110 1510 230" opacity="0.430"/>
+    <path d="M470 440 C755 36 820 174 1058 290 S1350 -121 1510 235" opacity="0.436"/>
+    <path d="M470 444 C755 29 820 182 1058 296 S1350 -132 1510 240" opacity="0.441"/>
+    <path d="M470 448 C755 22 820 190 1058 302 S1350 -143 1510 245" opacity="0.447"/>
+    <path d="M470 452 C755 15 820 198 1058 308 S1350 -154 1510 250" opacity="0.453"/>
+    <path d="M470 456 C755 8 820 206 1058 314 S1350 -165 1510 255" opacity="0.459"/>
+    <path d="M470 460 C755 1 820 214 1058 320 S1350 -176 1510 260" opacity="0.464"/>
+    <path d="M470 464 C755 -6 820 222 1058 326 S1350 -187 1510 265" opacity="0.470"/>
+    <path d="M470 468 C755 -13 820 230 1058 332 S1350 -198 1510 270" opacity="0.476"/>
+    <path d="M470 472 C755 -20 820 238 1058 338 S1350 -209 1510 275" opacity="0.481"/>
+    <path d="M470 476 C755 -27 820 246 1058 344 S1350 -220 1510 280" opacity="0.487"/>
+    <path d="M470 480 C755 -34 820 254 1058 350 S1350 -231 1510 285" opacity="0.493"/>
+    <path d="M470 484 C755 -41 820 262 1058 356 S1350 -242 1510 290" opacity="0.499"/>
+   </g>
+   <g transform="translate(78 78) scale(1.13)">
+   <defs>
+    <linearGradient id="rear" x1="25%" x2="95%" y1="0%" y2="100%">
+     <stop stop-color="#e4fff9"/><stop offset=".27" stop-color="#84e0c3"/><stop offset=".75" stop-color="#318f80"/><stop offset="1" stop-color="#045856"/>
+    </linearGradient>
+    <linearGradient id="front" x1="8%" x2="93%" y1="0%" y2="100%">
+     <stop stop-color="#fff" stop-opacity=".46"/><stop offset=".34" stop-color="#d2fff9" stop-opacity=".18"/><stop offset=".7" stop-color="#d3eeed" stop-opacity=".05"/><stop offset="1" stop-color="#f8ffff" stop-opacity=".22"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="19%" x2="84%" y1="0%" y2="100%">
+     <stop stop-color="white" stop-opacity=".95"/><stop offset=".42" stop-color="#ddfff9" stop-opacity=".48"/><stop offset=".73" stop-color="white" stop-opacity=".16"/><stop offset="1" stop-color="#dafffa" stop-opacity=".67"/>
+    </linearGradient>
+    <linearGradient id="tint" x1="67%" x2="47%" y1="0" y2="100%">
+     <stop stop-color="#132422" stop-opacity=".27"/><stop offset="1" stop-color="#151919" stop-opacity=".93"/>
+    </linearGradient>
+    <filter id="frost" x="-.3" y="-.4" width="1.6" height="1.8"><feGaussianBlur stdDeviation="5.3"/></filter>
+    <rect id="pane" x="10" y="23" width="73" height="57" rx="15"/>
+    <clipPath id="window"><use xlink:href="#pane"/></clipPath>
+    <rect id="back" x="20" y="11" width="70" height="54" rx="14" transform="rotate(10 55 38)"/>
+   </defs>
+   <use xlink:href="#back" fill="url(#rear)" stroke="url(#rim)" stroke-width="1.5"/>
+   <use xlink:href="#pane" fill="#222627"/>
+   <g clip-path="url(#window)">
+     <use xlink:href="#back" filter="url(#frost)" fill="url(#rear)"/>
+     <use xlink:href="#pane" fill="url(#tint)"/>
+     <use xlink:href="#pane" fill="url(#front)"/>
+     <path d="M5 68C20 33 63 58 86 13H5" fill="#fff" opacity=".045"/>
+     <use xlink:href="#pane" stroke="#fff" stroke-width="6" opacity=".065"/>
+   </g>
+   <use xlink:href="#pane" stroke="url(#rim)" stroke-width="1.7"/>
+   <path d="m30 42 10 9-10 9m17 0h14" stroke="#142b27" stroke-opacity=".36" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 1.8)"/>
+   <path d="m30 42 10 9-10 9m17 0h14" stroke="white" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+   </g>
+   <g font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="202" y="156" font-weight="700" font-size="90" letter-spacing="-5.5" fill="#fafbfb">termium</text>
+    <text x="91" y="239" font-size="34" font-weight="400" letter-spacing="-.65" fill="#c6d5d1">SSH and SFTP for Windows and macOS</text>
+   </g>
+  </g>
+</svg>

@@ -1,0 +1,17 @@
+name: Feature request
+description: Suggest an improvement to a workflow
+title: "[Feature] "
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What are you trying to do?
+      description: Explain the task and what makes it difficult today. Omit private details.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: How would you like this to work?
+    validations:
+      required: true

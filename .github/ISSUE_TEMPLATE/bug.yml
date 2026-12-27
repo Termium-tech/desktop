@@ -1,0 +1,28 @@
+name: Bug report
+description: Describe a reproducible problem with the desktop app, site or server
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use fictional data. Keep credentials, private keys, email links, vaults and personal information out of public issues.
+        Report security problems [privately](https://github.com/Termium-tech/desktop/blob/main/SECURITY.md).
+  - type: input
+    id: env
+    attributes:
+      label: Version, operating system and architecture
+      placeholder: termium 0.10.2, macOS 15, Apple Silicon
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
