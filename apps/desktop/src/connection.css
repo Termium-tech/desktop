@@ -1,0 +1,219 @@
+.connecting {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: clamp(18px, 7vh, 92px) 25px 32px;
+}
+.connection-body {
+  width: min(464px, 100%);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.connection-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.connection-head .badge {
+  height: 42px;
+  width: 42px;
+  border-radius: 13px;
+}
+.connection-head .identity {
+  min-width: 0;
+  flex: 1;
+}
+.connection-head :is(b, small) {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.connection-head b {
+  font-size: 16px;
+  letter-spacing: -0.02em;
+}
+.connection-head small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.log-toggle {
+  height: 33px;
+  padding: 0 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.log-toggle:hover,
+.log-toggle[aria-expanded="true"] {
+  background: var(--hover);
+  color: var(--text);
+}
+.connection-line {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 8px 0 0;
+}
+.connection-line > div {
+  --node: 32px;
+  font-size: 12px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  grid-template-columns: 100%;
+  gap: 7px;
+  flex: 1;
+  color: var(--subtle);
+}
+.connection-line > div:not(:last-child)::after {
+  content: "";
+  height: 1px;
+  position: absolute;
+  top: calc(var(--node) / 2);
+  left: calc(50% + 24px);
+  width: calc(100% - 48px);
+  background: var(--stroke);
+}
+.connection-line span {
+  width: var(--node);
+  height: var(--node);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--hover);
+}
+.connection-line .present {
+  color: var(--text);
+}
+.connection-line .present span {
+  color: var(--accent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent), transparent 40%);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+.connection-line .done span {
+  background: color-mix(in srgb, var(--accent), transparent 84%);
+  color: var(--accent);
+}
+.connection-line .done::after {
+  background: color-mix(in srgb, var(--accent), transparent 55%) !important;
+}
+.connection-line.failed .present span {
+  color: var(--danger);
+  background: #ff92841a;
+  box-shadow: none;
+}
+.progress-caption {
+  font-size: 14px;
+  color: var(--muted);
+  text-align: center;
+  padding: 14px;
+}
+.ssh-login,
+.host-trust {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  background: var(--card);
+  border-radius: 19px;
+  padding: 21px 22px;
+}
+.host-trust strong {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 17px;
+  font-weight: 570;
+  letter-spacing: -0.02em;
+}
+.host-trust strong svg {
+  color: var(--accent);
+  height: 20px;
+  width: 20px;
+}
+.host-trust p,
+.ssh-login label {
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+.host-trust p,
+.host-trust small {
+  color: var(--muted);
+}
+.host-trust code {
+  cursor: text;
+  font: 12px/1.5 var(--mono);
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+  border-radius: 10px;
+  background: #0003;
+  padding: 11px 12px;
+}
+.host-trust.changed {
+  box-shadow: inset 0 0 0 1px #ff968e52;
+}
+.host-trust.changed strong,
+.host-trust.changed strong svg {
+  color: var(--danger);
+}
+.host-trust small {
+  font-size: 12px;
+  margin-bottom: -7px;
+}
+.host-trust .primary,
+.host-trust .danger,
+.ssh-login .primary {
+  align-self: flex-end;
+  margin-top: 3px;
+}
+.checked-key {
+  color: var(--accent);
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.ssh-login label[for] {
+  overflow-wrap: anywhere;
+  margin-bottom: -5px;
+}
+.connection-logs {
+  border-radius: 12px;
+  max-height: 180px;
+  overflow: auto;
+  white-space: pre-wrap;
+  font: 12px/1.65 var(--mono);
+  user-select: text;
+  color: var(--muted);
+  background: var(--panel);
+  margin: 0;
+  padding: 13px;
+}
+.connection-buttons {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.connection-buttons .secondary:first-child {
+  margin-right: auto;
+}
+@media (max-height: 680px) {
+  .connecting {
+    padding: 18px 22px;
+  }
+  .connection-body {
+    gap: 13px;
+  }
+  .ssh-login,
+  .host-trust {
+    gap: 11px;
+    padding: 16px;
+  }
+}
+@media (max-height: 515px) {
+  .connection-line:not(.checking, .login) {
+    display: none;
+  }
+}

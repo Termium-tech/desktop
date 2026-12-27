@@ -1,5 +1,5 @@
 name: Bug report
-description: Describe a reproducible problem with the desktop app, site or server
+description: Describe a reproducible problem with the termium desktop app
 title: "[Bug] "
 body:
   - type: markdown

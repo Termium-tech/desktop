@@ -1,4 +1,9 @@
 /target/
+/backend/
+/apps/web/
+/deploy/
+/private/
+/server/
 **/node_modules/
 **/dist/
 **/src-tauri/gen/

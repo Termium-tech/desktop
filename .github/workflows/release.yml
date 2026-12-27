@@ -1,0 +1,164 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate release version
+        id: version
+        run: |
+          python3 - <<'PY'
+          import json, os, re, tomllib
+          from pathlib import Path
+          app = Path("apps/desktop")
+          v = json.loads((app / "package.json").read_text())["version"]
+          assert re.fullmatch(r"(?:0|[1-9][0-9]{0,7})(?:\.(?:0|[1-9][0-9]{0,7})){2}", v)
+          assert v == json.loads((app / "src-tauri/tauri.conf.json").read_text())["version"]
+          assert v == tomllib.loads((app / "src-tauri/Cargo.toml").read_text())["package"]["version"]
+          if os.environ["GITHUB_REF_TYPE"] == "tag":
+              assert os.environ["GITHUB_REF_NAME"] == "v" + v, "Tag does not match app version"
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print(f"version={v}", file=out)
+          PY
+
+  desktop:
+    name: Build ${{ matrix.platform }}
+    needs: version
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, platform: windows-x64 }
+          - { os: macos-latest, platform: macos-arm64, arch: arm64 }
+          - { os: macos-latest, platform: macos-x64, arch: x64 }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 75
+    defaults:
+      run:
+        working-directory: apps/desktop
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          package_json_file: apps/desktop/package.json
+      - run: pnpm install --frozen-lockfile
+      - run: node ../../scripts/check-i18n.mjs
+      - run: pnpm test
+      - if: matrix.arch != 'x64'
+        run: cargo test --workspace --locked
+        working-directory: .
+      - name: Build and verify macOS image
+        if: runner.os == 'macOS'
+        run: pnpm run macos:${{ matrix.arch }}
+      - name: Build Windows installer and standalone app
+        if: runner.os == 'Windows'
+        shell: pwsh
+        env:
+          VERSION: ${{ needs.version.outputs.version }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $cfg = '{"build":{"devUrl":null}}'
+          node ./node_modules/@tauri-apps/cli/tauri.js build --ci --bundles nsis --config $cfg -- --locked
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $installers = @(Get-ChildItem ../../target/release/bundle/nsis -Filter "*_$($env:VERSION)_x64-setup.exe")
+          if ($installers.Count -ne 1) { throw "Expected one NSIS installer" }
+          New-Item -ItemType Directory -Force ../../artifacts | Out-Null
+          $out = "../../artifacts/termium-$($env:VERSION)-windows-x64"
+          Copy-Item -LiteralPath $installers[0].FullName -Destination "$out-setup.exe"
+          Copy-Item -LiteralPath ../../target/release/termium.exe -Destination "$out.exe"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: termium-${{ matrix.platform }}
+          path: artifacts/termium-${{ needs.version.outputs.version }}-${{ matrix.platform }}*
+          if-no-files-found: error
+          compression-level: 0
+
+  openssh:
+    needs: version
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check SSH, PTY and SFTP against disposable OpenSSH
+        run: cargo test -p termium-ssh --test openssh --locked -- --ignored
+
+  publish:
+    needs: [version, desktop, openssh]
+    if: github.ref_type == 'tag' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: termium-*
+          path: packages
+          merge-multiple: true
+      - name: Verify package set and create checksums
+        working-directory: packages
+        run: |
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          files = {f.name for f in Path(".").iterdir() if f.is_file() and not f.is_symlink() and f.stat().st_size}
+          allowed = {"windows-x64.exe", "windows-x64-setup.exe"}
+          allowed.update(f"macos-{arch}.{suffix}" for arch in ("arm64", "x64") for suffix in ("app.zip", "dmg", "sha256"))
+          expected = {f"termium-{os.environ['VERSION']}-{suffix}" for suffix in allowed}
+          assert files == expected == {entry.name for entry in Path(".").iterdir()}, "Unexpected release package set"
+          PY
+          for arch in arm64 x64; do sha256sum --check "termium-$VERSION-macos-$arch.sha256"; done
+          sha256sum termium-* > SHA256SUMS
+          sha256sum --check SHA256SUMS
+      - name: Publish complete release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v$VERSION"
+          notes="docs/releases/$tag.md"
+          if [[ ! -s "$notes" ]]; then notes="docs/releases/default.md"; fi
+          if state="$(gh release view "$tag" --json isDraft --jq .isDraft 2>/dev/null)"; then
+            [[ "$state" == true ]] || { echo "Existing public release is immutable"; exit 1; }
+            gh release upload "$tag" packages/* --clobber
+          else
+            gh release create "$tag" packages/* --verify-tag --draft --title "termium $VERSION" --notes-file "$notes"
+          fi
+          release_id="$(gh release view "$tag" --json databaseId --jq .databaseId)"
+          gh api "repos/$GITHUB_REPOSITORY/releases/$release_id/assets" --jq '.[] | [.name, .digest] | @tsv' > remote.tsv
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib
+          actual = dict(line.split("\t") for line in Path("remote.tsv").read_text().splitlines())
+          expected = {p.name: "sha256:" + hashlib.sha256(p.read_bytes()).hexdigest() for p in Path("packages").iterdir()}
+          assert actual == expected, "Uploaded assets differ from checked packages"
+          PY
+          gh release edit "$tag" --draft=false --notes-file "$notes"

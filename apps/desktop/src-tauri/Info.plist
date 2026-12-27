@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleDevelopmentRegion</key>
+  <string>ru</string>
+  <key>LSApplicationCategoryType</key>
+  <string>public.app-category.developer-tools</string>
+  <key>NSLocalNetworkUsageDescription</key>
+  <string>termium подключается к указанным вами серверам SSH, SFTP и синхронизации в локальной сети.</string>
+  <key>NSDesktopFolderUsageDescription</key>
+  <string>Доступ к рабочему столу нужен для выбора и передачи файлов через SFTP.</string>
+  <key>NSDocumentsFolderUsageDescription</key>
+  <string>Доступ к документам нужен для выбора SSH-ключей и передачи файлов через SFTP.</string>
+  <key>NSDownloadsFolderUsageDescription</key>
+  <string>Доступ к загрузкам нужен для сохранения и отправки файлов через SFTP.</string>
+</dict>
+</plist>

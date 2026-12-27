@@ -1,0 +1,151 @@
+@import "./fonts/terminal.css";
+@import "./base.css";
+@import "./chrome.css";
+@import "./vault.css";
+@import "./dialogs.css";
+@import "./keys.css";
+@import "./settings.css";
+@import "./account.css";
+@import "./connection.css";
+@import "./files.css";
+@import "./workspace.css";
+@import "./fileActions.css";
+
+@import "./terminalStyles.css";
+
+/* The native window frame, terminal stream and file panes keep their physical order.
+   Only the surrounding controls follow the reading direction. */
+:root[dir="rtl"]
+  :is(
+    .app,
+    .term-box,
+    .terminal-area,
+    .files,
+    .brand-home,
+    code,
+    kbd,
+    pre,
+    .pref-keys,
+    .pref-feedback textarea,
+    input[type="url"],
+    input[type="email"],
+    input[type="password"]
+  ) {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+:root[dir="rtl"]
+  :is(
+    dialog,
+    .rail-nav,
+    .pref-row,
+    .pref-content,
+    .pref-header,
+    .pref-nav,
+    .vault-header,
+    .blank-library,
+    .file-edit,
+    .file-transfer,
+    .ac-form,
+    .connecting
+  ) {
+  direction: rtl;
+}
+:root[dir="rtl"] :is(.pref-nav button, .pref-row, .pref-group, .rail-nav button, dialog h2, dialog p) {
+  text-align: start;
+}
+:root[dir="rtl"] .pref-nav button small {
+  margin-inline-start: auto;
+  margin-inline-end: 0;
+}
+:root[dir="rtl"]
+  :is(
+    .term-box,
+    .xterm,
+    .xterm-screen,
+    .xterm-rows,
+    .xterm-helper-textarea,
+    .path-editor,
+    .folder-path
+  ) {
+  direction: ltr;
+  text-align: left;
+}
+:root:is(:lang(th), :lang(hi), :lang(bn), :lang(vi), [dir="rtl"])
+  :is(h1, h2, h3, button, .pref-group, small) {
+  letter-spacing: normal;
+}
+.pref-language option {
+  font: inherit;
+}
+.pref-row span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+:root[dir="rtl"] :is(.rail-foot, .picker, .library-tools) {
+  direction: rtl;
+}
+:root[dir="rtl"]
+  :is(
+    .keycaps,
+    .session-mark,
+    .result-text small,
+    .mode-toggle,
+    .session-identity,
+    .pref-releases .release-link
+  ) {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+:root[dir="rtl"]
+  :is(
+    .rail-foot .account-name,
+    .rail-foot small,
+    .side-item > span,
+    .result-text,
+    .result-meta,
+    .picker-hint
+  ) {
+  text-align: start;
+}
+:root[dir="rtl"] .result-text small {
+  text-align: right;
+}
+:root[dir="rtl"]
+  :is(
+    .side-item small,
+    .live-tab .transfer-indicator,
+    .picker-foot .more-actions,
+    .picker-foot .copy-done
+  ) {
+  margin-left: 0;
+  margin-right: auto;
+}
+:root[dir="rtl"] .side-item .keycaps {
+  margin-left: 0;
+  margin-right: auto;
+}
+:root[dir="rtl"] .sidebar:not(.folded) :is(.live-tab .side-item, .group-nav:has(.icon) .side-item) {
+  padding-right: 11px;
+  padding-left: 34px;
+}
+:root[dir="rtl"] :is(.group-nav .icon, .live-tab .end-session) {
+  left: 6px;
+  right: auto;
+}
+:root[dir="rtl"] .nested-nav {
+  margin: 2px 20px 4px 0;
+  padding-left: 0;
+  padding-right: 9px;
+  border-left: 0;
+  border-right: 1px solid var(--line);
+}
+:root[dir="rtl"] .picker .query-field input:not(:placeholder-shown) {
+  unicode-bidi: plaintext;
+}
+:root[dir="rtl"] .picker .query-field input:placeholder-shown {
+  text-align: right;
+}
+:root[dir="rtl"] .picker input {
+  letter-spacing: normal;
+}

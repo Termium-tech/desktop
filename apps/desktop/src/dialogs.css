@@ -1,0 +1,371 @@
+dialog {
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--stroke);
+  border-radius: 23px;
+  padding: 0;
+  width: min(440px, calc(100vw - 42px));
+  max-width: 100%;
+  max-height: calc(100dvh - 40px);
+  overflow: hidden;
+  box-shadow:
+    0 24px 96px #0008,
+    inset 0 1px #ffffff08;
+}
+dialog[open] {
+  animation: rise 0.15s ease-out;
+}
+dialog::backdrop {
+  background: #0007;
+  backdrop-filter: blur(4px);
+}
+.dialog-inner {
+  max-height: calc(100dvh - 44px);
+  display: flex;
+  flex-direction: column;
+}
+.dialog-inner > header {
+  padding: 20px 21px 18px 26px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.dialog-inner > header > div:first-child {
+  min-width: 0;
+  flex: 1;
+}
+.dialog-inner > header h2 {
+  font-size: 20px;
+  font-weight: 580;
+}
+.dialog-inner > header small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dialog-inner > p {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted);
+  padding: 0 26px 8px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.dialog-inner footer {
+  display: flex;
+  gap: 9px;
+  justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 16px 24px 21px;
+}
+.dialog-inner footer .error {
+  flex: 1 0 100%;
+  max-height: 18vh;
+  overflow: auto;
+}
+.host-sheet {
+  width: min(552px, calc(100vw - 42px));
+}
+.host-sheet .dialog-inner > header {
+  border-bottom: 1px solid var(--line);
+  padding-block: 17px;
+}
+.favorite-host {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: var(--muted);
+  cursor: pointer;
+  border-radius: 9px;
+}
+.favorite-host input[type="checkbox"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+.favorite-host:has(:checked) {
+  color: #eecc86;
+}
+.favorite-host:hover {
+  background: var(--hover);
+}
+.favorite-host:has(:focus-visible) {
+  outline: 2px solid var(--accent);
+}
+.favorite-host svg {
+  width: 18px;
+  height: 18px;
+}
+.host-menu {
+  display: flex;
+  position: relative;
+}
+.remove-host {
+  position: absolute;
+  z-index: 5;
+  right: 0;
+  top: calc(100% + 4px);
+  color: var(--danger);
+  padding: 12px 16px;
+  background: var(--float);
+  box-shadow: var(--elevation);
+  border: 1px solid var(--stroke);
+  border-radius: 13px;
+}
+.remove-host:hover {
+  background: color-mix(in srgb, var(--float), var(--danger) 10%);
+}
+.host-sheet form {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.host-sheet footer {
+  padding-block: 15px;
+  border-top: 1px solid var(--line);
+}
+.host-sheet footer .primary > .lucide {
+  height: 15px;
+  width: 15px;
+}
+.host-fields {
+  overflow: auto;
+  min-height: 0;
+  padding: 20px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+.host-fields > * {
+  flex-shrink: 0;
+}
+.network-fields,
+.profile-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 100px;
+  gap: 14px;
+}
+.profile-fields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.host-fields :is(.network-fields, .profile-fields) label {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 510;
+}
+.host-fields :is(input, select) {
+  font-size: 14px;
+  font-weight: 410;
+}
+.field-with-icon {
+  display: flex;
+  align-items: center;
+  position: relative;
+  min-width: 0;
+}
+.field-with-icon > .lucide,
+.field-with-icon > .badge {
+  position: absolute;
+  left: 12px;
+  color: var(--muted);
+  pointer-events: none;
+}
+.field-with-icon > .badge {
+  background: none;
+  width: 18px;
+  height: 18px;
+}
+.field-with-icon > .badge svg {
+  width: 18px;
+  height: 18px;
+}
+.field-with-icon input {
+  padding-left: 38px;
+}
+.field-with-icon .icon {
+  position: absolute;
+  right: 4px;
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+}
+.host-secret input {
+  padding-right: 36px;
+}
+.auth-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.auth-heading {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 3px;
+}
+.auth-heading h3 {
+  font-size: 15px;
+  letter-spacing: -0.02em;
+}
+.auth .lucide {
+  width: 14px;
+  height: 14px;
+}
+.auth .mode-toggle {
+  background: #0002;
+}
+.pick.secondary {
+  max-width: 100%;
+  border-radius: 10px;
+  display: flex;
+  justify-content: flex-start;
+  gap: 9px;
+  font-weight: 450;
+  min-height: 38px;
+  padding-inline: 12px;
+}
+.pick span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.host-fields .note {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.check,
+.ssh-login label:has(input),
+.host-trust label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 430;
+  line-height: 1.4;
+  font-size: 13px;
+  cursor: pointer;
+}
+.host-fields .check {
+  min-height: 23px;
+}
+.extra-host {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.extra-host summary {
+  list-style: none;
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 490;
+  min-height: 25px;
+  border-radius: 6px;
+}
+.extra-host summary::-webkit-details-marker {
+  display: none;
+}
+.extra-host summary small {
+  color: var(--muted);
+  font-size: 12px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  margin-left: auto;
+}
+.extra-host summary svg {
+  width: 15px;
+  height: 15px;
+  transition: transform 0.15s;
+}
+.extra-host[open] summary svg {
+  transform: rotate(90deg);
+}
+.extra-host[open] summary small {
+  visibility: hidden;
+}
+.extra-host .profile-fields {
+  margin-top: 12px;
+}
+@media (max-height: 650px) {
+  dialog {
+    max-height: calc(100dvh - 22px);
+  }
+  .dialog-inner {
+    max-height: calc(100dvh - 26px);
+  }
+  .host-fields {
+    gap: 12px;
+    padding: 14px 20px;
+  }
+  .host-sheet .dialog-inner > header {
+    padding: 10px 15px 10px 20px;
+  }
+  .host-sheet footer {
+    padding: 10px 20px;
+  }
+  .dialog-inner > header h2 {
+    font-size: 18px;
+  }
+  .auth-fields {
+    gap: 8px;
+    padding-top: 12px;
+  }
+}
+
+.host-group {
+  position: relative;
+  min-width: 0;
+}
+.host-group > label {
+  margin-bottom: 7px;
+}
+.host-group input {
+  padding-right: 36px;
+}
+.host-group-list {
+  position: absolute;
+  inset: calc(100% + 4px) 0 auto;
+  max-height: min(160px, 24vh);
+  z-index: 2;
+  background: var(--float);
+  border: 1px solid var(--stroke);
+  box-shadow: var(--elevation);
+  padding: 4px;
+  border-radius: 12px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.host-group-list button {
+  padding: 8px 10px;
+  width: 100%;
+  font-size: 13px;
+  justify-content: space-between;
+  text-align: left;
+}
+.host-group-list button span {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.host-group-list button:hover {
+  background: var(--selected);
+}
+.host-group-list button[aria-pressed="true"] {
+  color: var(--accent);
+}

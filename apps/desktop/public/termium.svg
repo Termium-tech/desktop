@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="3 -2 94 94" fill="none">
+   <defs>
+    <linearGradient id="rear" x1="25%" x2="95%" y1="0%" y2="100%">
+     <stop stop-color="#e4fff9"/><stop offset=".27" stop-color="#84e0c3"/><stop offset=".75" stop-color="#318f80"/><stop offset="1" stop-color="#045856"/>
+    </linearGradient>
+    <linearGradient id="front" x1="8%" x2="93%" y1="0%" y2="100%">
+     <stop stop-color="#fff" stop-opacity=".46"/><stop offset=".34" stop-color="#d2fff9" stop-opacity=".18"/><stop offset=".7" stop-color="#d3eeed" stop-opacity=".05"/><stop offset="1" stop-color="#f8ffff" stop-opacity=".22"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="19%" x2="84%" y1="0%" y2="100%">
+     <stop stop-color="white" stop-opacity=".95"/><stop offset=".42" stop-color="#ddfff9" stop-opacity=".48"/><stop offset=".73" stop-color="white" stop-opacity=".16"/><stop offset="1" stop-color="#dafffa" stop-opacity=".67"/>
+    </linearGradient>
+    <linearGradient id="tint" x1="67%" x2="47%" y1="0" y2="100%">
+     <stop stop-color="#132422" stop-opacity=".27"/><stop offset="1" stop-color="#151919" stop-opacity=".93"/>
+    </linearGradient>
+    <filter id="frost" x="-.3" y="-.4" width="1.6" height="1.8"><feGaussianBlur stdDeviation="5.3"/></filter>
+    <rect id="pane" x="10" y="23" width="73" height="57" rx="15"/>
+    <clipPath id="window"><use xlink:href="#pane"/></clipPath>
+    <rect id="back" x="20" y="11" width="70" height="54" rx="14" transform="rotate(10 55 38)"/>
+   </defs>
+   <use xlink:href="#back" fill="url(#rear)" stroke="url(#rim)" stroke-width="1.5"/>
+   <use xlink:href="#pane" fill="#222627"/>
+   <g clip-path="url(#window)">
+     <use xlink:href="#back" filter="url(#frost)" fill="url(#rear)"/>
+     <use xlink:href="#pane" fill="url(#tint)"/>
+     <use xlink:href="#pane" fill="url(#front)"/>
+     <path d="M5 68C20 33 63 58 86 13H5" fill="#fff" opacity=".045"/>
+     <use xlink:href="#pane" stroke="#fff" stroke-width="6" opacity=".065"/>
+   </g>
+   <use xlink:href="#pane" stroke="url(#rim)" stroke-width="1.7"/>
+   <path d="m30 42 10 9-10 9m17 0h14" stroke="#142b27" stroke-opacity=".36" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 1.8)"/>
+   <path d="m30 42 10 9-10 9m17 0h14" stroke="white" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+ </svg>
